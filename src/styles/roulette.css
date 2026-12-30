@@ -1,0 +1,391 @@
+/* ==========================================================================
+   Экран «Рулетка недели»
+   ========================================================================== */
+
+.roulette-screen {
+  padding-bottom: 6px;
+}
+
+.roulette-head {
+  padding: 10px 24px 0;
+}
+
+.roulette-head .eyebrow {
+  margin-bottom: 9px;
+}
+
+.roulette-head h1 {
+  font-size: 33px;
+  font-weight: 780;
+  line-height: 1.03;
+  letter-spacing: -0.048em;
+}
+
+.roulette-head p {
+  max-width: 334px;
+  margin-top: 10px;
+  font-size: 13.5px;
+  line-height: 1.42;
+  color: var(--ink-2);
+}
+
+/* ---------- Колесо ---------- */
+
+.wheel-stage {
+  --wheel-light: color-mix(in srgb, var(--accent) 22%, #f3f2f6);
+  position: relative;
+  width: 280px;
+  height: 280px;
+  margin: 8px auto 0;
+  flex: 0 0 auto;
+}
+
+.wheel-glow {
+  position: absolute;
+  inset: 28px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent) 0%, transparent 68%);
+  opacity: 0.38;
+  filter: blur(32px);
+  pointer-events: none;
+}
+
+.wheel {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 258px;
+  height: 258px;
+  margin: -129px 0 0 -129px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    var(--accent) 0deg 120deg,
+    #17171d 120deg 240deg,
+    var(--wheel-light) 240deg 360deg
+  );
+  box-shadow: 0 26px 60px rgba(var(--accent-rgb), 0.34), 0 8px 22px rgba(0, 0, 0, 0.2),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+  will-change: transform;
+}
+
+.wheel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.34), transparent 42%),
+    radial-gradient(circle at 50% 50%, transparent 54%, rgba(0, 0, 0, 0.2) 100%);
+  pointer-events: none;
+}
+
+.wheel::after {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  pointer-events: none;
+}
+
+.wheel-label {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 88px;
+  transform: translate(-50%, -50%) rotate(var(--label-rot, 0deg));
+  transition: transform 0.55s var(--ease-ios);
+  text-align: center;
+  pointer-events: none;
+}
+
+.wheel-label-mark {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.wheel-label-name {
+  font-size: 12.5px;
+  font-weight: 720;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+.wheel-label--0,
+.wheel-label--1 {
+  color: #fff;
+}
+
+.wheel-label--2 {
+  color: #1d1b2a;
+}
+
+.wheel-label--1 .wheel-label-mark {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.wheel-label--2 .wheel-label-mark {
+  background: rgba(29, 27, 42, 0.1);
+}
+
+.wheel-label--1 .wheel-label-name,
+.wheel-label--2 .wheel-label-name {
+  text-shadow: none;
+}
+
+.wheel-label--1 .wheel-label-name {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.wheel-hub {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 78px;
+  height: 78px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  transition: transform 0.25s var(--ease-spring), box-shadow 0.25s;
+  cursor: pointer;
+}
+
+.wheel-hub:not(:disabled):hover {
+  transform: translate(-50%, -50%) scale(1.04);
+}
+
+.wheel-hub:not(:disabled):active {
+  transform: translate(-50%, -50%) scale(0.93);
+}
+
+.wheel-hub:disabled {
+  cursor: default;
+}
+
+.spin-icon {
+  animation: spin 0.8s linear infinite;
+}
+
+.wheel-pointer {
+  position: absolute;
+  top: 1px;
+  left: 50%;
+  z-index: 4;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.25));
+}
+
+.is-spinning .wheel-pointer {
+  animation: pointerTick 0.16s linear infinite;
+}
+
+@keyframes pointerTick {
+  0%,
+  100% {
+    transform: translateX(-50%) rotate(0deg);
+  }
+  25% {
+    transform: translateX(-50%) rotate(-7deg);
+  }
+  75% {
+    transform: translateX(-50%) rotate(7deg);
+  }
+}
+
+/* ---------- Ручной выбор магазина ---------- */
+
+.manual-pick {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+  padding: 0 20px;
+}
+
+.manual-label {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+
+.manual-row {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.store-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 9px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 620;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: var(--soft-shadow);
+  transition: transform 0.2s var(--ease-spring), border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+.store-chip:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.store-chip:disabled {
+  opacity: 0.55;
+}
+
+.store-chip .store-mark {
+  box-shadow: none;
+}
+
+.store-chip.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft-2);
+  box-shadow: 0 0 0 1px var(--accent), var(--soft-shadow);
+}
+
+/* ---------- Карточка результата ---------- */
+
+.roulette-result {
+  margin: 10px 20px 4px;
+  padding: 13px 15px 12px;
+  border-radius: 24px;
+  background: var(--glass-strong);
+}
+
+.anim-pop {
+  animation: popIn 0.55s var(--ease-spring) both;
+}
+
+.roulette-result-main {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.roulette-result-text {
+  min-width: 0;
+}
+
+.roulette-result-text .eyebrow {
+  font-size: 10px;
+  margin-bottom: 2px;
+}
+
+.roulette-result-text h2 {
+  font-size: 21px;
+  font-weight: 780;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+.roulette-result-text p {
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+
+.roulette-result .card-divider {
+  margin: 10px 0 9px;
+}
+
+.roulette-facts {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 8px;
+}
+
+.roulette-facts > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.roulette-facts span {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+
+.roulette-facts strong {
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.roulette-note {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 9px;
+  font-size: 11.5px;
+  color: var(--ink-2);
+}
+
+.roulette-note-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft-2);
+  flex: 0 0 auto;
+}
+
+.roulette-tip {
+  min-height: 20px;
+  margin-top: 12px;
+  padding: 0 32px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--ink-2);
+  text-align: center;
+}
+
+@media (max-width: 359px) {
+  .manual-row {
+    gap: 6px;
+  }
+
+  .store-chip {
+    height: 36px;
+    padding: 0 8px 0 6px;
+    gap: 5px;
+    font-size: 11.5px;
+  }
+}

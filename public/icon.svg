@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8A6CFF"/>
+      <stop offset="0.55" stop-color="#6A44F5"/>
+      <stop offset="1" stop-color="#4B26D9"/>
+    </linearGradient>
+    <linearGradient id="bread" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F2C884"/>
+      <stop offset="1" stop-color="#DEA75B"/>
+    </linearGradient>
+    <linearGradient id="basket" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF9EC"/>
+      <stop offset="1" stop-color="#FFE9C4"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <circle cx="452" cy="38" r="150" fill="#FFFFFF" opacity="0.10"/>
+  <circle cx="36" cy="492" r="175" fill="#FFFFFF" opacity="0.08"/>
+  <circle cx="86" cy="86" r="74" fill="#B7A6FF" opacity="0.22"/>
+
+  <!-- dot grid top-left -->
+  <g fill="#FFFFFF" opacity="0.35">
+    <circle cx="52" cy="52" r="5"/><circle cx="84" cy="52" r="5"/><circle cx="116" cy="52" r="5"/>
+    <circle cx="52" cy="84" r="5"/><circle cx="84" cy="84" r="5"/><circle cx="116" cy="84" r="5"/>
+    <circle cx="52" cy="116" r="5"/><circle cx="84" cy="116" r="5"/><circle cx="116" cy="116" r="5"/>
+  </g>
+
+  <!-- sparkles -->
+  <g fill="#FFE27A">
+    <path d="M410 168 l7 18 18 7 -18 7 -7 18 -7 -18 -18 -7 18 -7z"/>
+    <path d="M96 196 l5 13 13 5 -13 5 -5 13 -5 -13 -13 -5 13 -5z" opacity="0.9"/>
+  </g>
+  <path d="M452 250 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z" fill="#FFFFFF" opacity="0.85"/>
+
+  <!-- basket handle (behind products) -->
+  <path d="M176 258 C176 168 336 168 336 258" fill="none" stroke="#FFF3D6" stroke-width="17" stroke-linecap="round"/>
+
+  <!-- baguette -->
+  <g transform="rotate(-22 185 205)">
+    <rect x="158" y="92" width="56" height="210" rx="28" fill="url(#bread)"/>
+    <ellipse cx="186" cy="138" rx="20" ry="8" fill="#C98F45" transform="rotate(28 186 138)"/>
+    <ellipse cx="186" cy="190" rx="20" ry="8" fill="#C98F45" transform="rotate(28 186 190)"/>
+    <ellipse cx="186" cy="242" rx="20" ry="8" fill="#C98F45" transform="rotate(28 186 242)"/>
+  </g>
+
+  <!-- milk bottle -->
+  <g>
+    <path d="M228 116 L254 116 L264 152 L264 268 L218 268 L218 152 Z" fill="#FFFFFF"/>
+    <rect x="229" y="96" width="24" height="20" rx="5" fill="#3D7BFF"/>
+    <rect x="218" y="196" width="46" height="38" fill="#DCEBFF"/>
+    <path d="M241 204 c6 8 10 12 10 17 a10 10 0 1 1 -20 0 c0 -5 4 -9 10 -17z" fill="#3D7BFF"/>
+  </g>
+
+  <!-- carrot -->
+  <g>
+    <path d="M336 156 c10 -26 26 -38 42 -40 c0 18 -12 34 -30 42z" fill="#3FAE5A"/>
+    <path d="M330 152 c-2 -26 4 -42 16 -52 c8 16 4 38 -8 52z" fill="#57C274"/>
+    <path d="M320 158 c-10 -20 -10 -36 -2 -48 c12 10 14 30 8 48z" fill="#2E9448"/>
+    <path d="M306 176 Q306 156 330 154 Q356 156 356 182 Q352 252 328 300 Q318 310 311 288 Q302 222 306 176z" fill="#FF8A3D"/>
+    <path d="M316 202 q14 6 27 2" stroke="#E06F22" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M319 242 q12 5 22 1" stroke="#E06F22" stroke-width="7" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- basket body -->
+  <path d="M118 254 L394 254 L372 424 Q369 444 348 444 L164 444 Q143 444 140 424 Z" fill="url(#basket)"/>
+  <rect x="104" y="238" width="304" height="30" rx="15" fill="#FFD166"/>
+  <g stroke="#C9A86A" stroke-width="9" stroke-linecap="round" opacity="0.8">
+    <path d="M196 292 L186 408"/>
+    <path d="M256 292 L256 414"/>
+    <path d="M316 292 L326 408"/>
+  </g>
+  <path d="M132 330 L380 330" stroke="#EBCB96" stroke-width="9" stroke-linecap="round"/>
+
+  <!-- apple front-left -->
+  <g>
+    <circle cx="168" cy="348" r="40" fill="#E8452E"/>
+    <ellipse cx="154" cy="332" rx="12" ry="8" fill="#FFFFFF" opacity="0.5" transform="rotate(-24 154 332)"/>
+    <path d="M168 312 q4 -14 16 -20" stroke="#7A4A21" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M184 292 c14 -4 26 2 30 12 c-12 8 -26 6 -34 -2z" fill="#3FAE5A"/>
+  </g>
+
+  <!-- cheese wedge front-right -->
+  <g>
+    <path d="M296 356 L412 286 L412 330 Q412 362 380 362 L296 362z" fill="#FFC93D"/>
+    <circle cx="352" cy="322" r="11" fill="#E8A61C"/>
+    <circle cx="386" cy="338" r="7" fill="#E8A61C"/>
+    <circle cx="326" cy="344" r="6" fill="#E8A61C"/>
+  </g>
+
+  <!-- price tag -->
+  <g>
+    <circle cx="434" cy="90" r="33" fill="#FFD166" stroke="#FFFFFF" stroke-width="5"/>
+    <text x="434" y="103" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="35" font-weight="700" fill="#5A33E8">₽</text>
+  </g>
+</svg>

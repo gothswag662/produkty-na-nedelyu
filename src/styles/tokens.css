@@ -1,0 +1,186 @@
+:root {
+  color-scheme: light;
+  --font: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif;
+
+  --bg: #f3f3f7;
+  --bg-deep: #e8e8f0;
+  --ink: #0b0b10;
+  --ink-2: #5f5f6e;
+  --ink-3: #9292a2;
+  --line: rgba(11, 11, 16, 0.08);
+  --line-strong: rgba(11, 11, 16, 0.13);
+  --skeleton: rgba(11, 11, 16, 0.07);
+
+  --glass: rgba(255, 255, 255, 0.62);
+  --glass-strong: rgba(255, 255, 255, 0.82);
+  --glass-thin: rgba(255, 255, 255, 0.44);
+  --glass-border: rgba(255, 255, 255, 0.92);
+  --glass-border-soft: rgba(255, 255, 255, 0.6);
+  --card-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 12px 32px rgba(17, 17, 40, 0.07),
+    0 2px 6px rgba(17, 17, 40, 0.04);
+  --soft-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 6px 18px rgba(17, 17, 40, 0.05);
+  --card-shadow-selected: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 14px 34px rgba(var(--accent-rgb), 0.2);
+  --bar-bg: rgba(243, 243, 247, 0.9);
+  --overlay: rgba(12, 12, 22, 0.34);
+  --sheet-bg: rgba(250, 250, 252, 0.9);
+  --toast-bg: rgba(17, 17, 24, 0.9);
+  --toast-ink: #ffffff;
+  --danger: #e5484d;
+  --frame-bg: #f3f3f7;
+  --frame-border: rgba(255, 255, 255, 0.75);
+  --frame-shadow: 0 50px 120px rgba(20, 20, 50, 0.2), 0 10px 30px rgba(20, 20, 50, 0.08);
+  --page-bg: radial-gradient(1200px 800px at 20% 10%, #f1edff 0%, transparent 55%),
+    radial-gradient(1000px 700px at 85% 90%, #e8edff 0%, transparent 55%), #e9e9ef;
+
+  --blob-1: rgba(var(--accent-rgb), 0.36);
+  --blob-2: rgba(148, 154, 180, 0.28);
+  --blob-3: rgba(var(--accent-rgb), 0.18);
+  --blob-4: rgba(255, 255, 255, 0.9);
+  --mark-shadow: 0 8px 20px rgba(var(--accent-rgb), 0.28);
+  --mode-swatch-bg: #ffffff;
+
+  --radius-xs: 10px;
+  --radius-sm: 14px;
+  --radius-md: 20px;
+  --radius-lg: 26px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-ios: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --accent: #6c4cf1;
+  --accent-2: #5636dd;
+  --accent-rgb: 108, 76, 241;
+  --accent-text: #6142e8;
+  --accent-soft: rgba(108, 76, 241, 0.1);
+  --accent-soft-2: rgba(108, 76, 241, 0.17);
+  --accent-ring: rgba(108, 76, 241, 0.28);
+}
+
+:root[data-accent='violet'] {
+  --accent: #6c4cf1;
+  --accent-2: #5636dd;
+  --accent-rgb: 108, 76, 241;
+  --accent-text: #6142e8;
+  --accent-soft: rgba(108, 76, 241, 0.1);
+  --accent-soft-2: rgba(108, 76, 241, 0.17);
+  --accent-ring: rgba(108, 76, 241, 0.28);
+}
+
+:root[data-accent='blue'] {
+  --accent: #2f6bff;
+  --accent-2: #1e52db;
+  --accent-rgb: 47, 107, 255;
+  --accent-text: #2559d6;
+  --accent-soft: rgba(47, 107, 255, 0.1);
+  --accent-soft-2: rgba(47, 107, 255, 0.17);
+  --accent-ring: rgba(47, 107, 255, 0.28);
+}
+
+:root[data-accent='green'] {
+  --accent: #0e9b62;
+  --accent-2: #0a7a4c;
+  --accent-rgb: 14, 155, 98;
+  --accent-text: #0b8052;
+  --accent-soft: rgba(14, 155, 98, 0.1);
+  --accent-soft-2: rgba(14, 155, 98, 0.17);
+  --accent-ring: rgba(14, 155, 98, 0.28);
+}
+
+:root[data-accent='amber'] {
+  --accent: #dc6510;
+  --accent-2: #b94f07;
+  --accent-rgb: 220, 101, 16;
+  --accent-text: #b5530b;
+  --accent-soft: rgba(220, 101, 16, 0.1);
+  --accent-soft-2: rgba(220, 101, 16, 0.17);
+  --accent-ring: rgba(220, 101, 16, 0.28);
+}
+
+:root[data-accent='rose'] {
+  --accent: #db3d80;
+  --accent-2: #bc2a68;
+  --accent-rgb: 219, 61, 128;
+  --accent-text: #c22c6d;
+  --accent-soft: rgba(219, 61, 128, 0.1);
+  --accent-soft-2: rgba(219, 61, 128, 0.17);
+  --accent-ring: rgba(219, 61, 128, 0.28);
+}
+
+:root[data-accent='teal'] {
+  --accent: #0b8f9e;
+  --accent-2: #087280;
+  --accent-rgb: 11, 143, 158;
+  --accent-text: #0a7b88;
+  --accent-soft: rgba(11, 143, 158, 0.1);
+  --accent-soft-2: rgba(11, 143, 158, 0.17);
+  --accent-ring: rgba(11, 143, 158, 0.28);
+}
+
+/* ---------- Dark mode ---------- */
+:root[data-mode='dark'] {
+  color-scheme: dark;
+  --bg: #0a0a0f;
+  --bg-deep: #060609;
+  --ink: #f5f5f8;
+  --ink-2: #a6a6b6;
+  --ink-3: #707080;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.15);
+  --skeleton: rgba(255, 255, 255, 0.08);
+
+  --glass: rgba(30, 30, 40, 0.56);
+  --glass-strong: rgba(38, 38, 50, 0.78);
+  --glass-thin: rgba(24, 24, 34, 0.42);
+  --glass-border: rgba(255, 255, 255, 0.13);
+  --glass-border-soft: rgba(255, 255, 255, 0.08);
+  --card-shadow: 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 18px 44px rgba(0, 0, 0, 0.38);
+  --soft-shadow: 0 1px 0 rgba(255, 255, 255, 0.07) inset, 0 8px 22px rgba(0, 0, 0, 0.26);
+  --card-shadow-selected: 0 1px 0 rgba(255, 255, 255, 0.1) inset, 0 16px 38px rgba(0, 0, 0, 0.4);
+  --bar-bg: rgba(10, 10, 15, 0.88);
+  --overlay: rgba(0, 0, 0, 0.6);
+  --sheet-bg: rgba(24, 24, 33, 0.88);
+  --toast-bg: rgba(245, 245, 248, 0.94);
+  --toast-ink: #0b0b10;
+  --danger: #ff6b6b;
+  --frame-bg: #0a0a0f;
+  --frame-border: rgba(255, 255, 255, 0.1);
+  --frame-shadow: 0 50px 140px rgba(0, 0, 0, 0.6), 0 10px 30px rgba(0, 0, 0, 0.35);
+  --page-bg: radial-gradient(1200px 800px at 20% 10%, #1c1830 0%, transparent 55%),
+    radial-gradient(1000px 700px at 85% 90%, #101a30 0%, transparent 55%), #08080c;
+
+  --blob-1: rgba(var(--accent-rgb), 0.44);
+  --blob-2: rgba(78, 86, 116, 0.3);
+  --blob-3: rgba(var(--accent-rgb), 0.24);
+  --blob-4: rgba(34, 34, 52, 0.9);
+  --mark-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+  --mode-swatch-bg: #101018;
+
+  --accent-text: #a48fff;
+  --accent-soft: rgba(var(--accent-rgb), 0.18);
+  --accent-soft-2: rgba(var(--accent-rgb), 0.28);
+  --accent-ring: rgba(var(--accent-rgb), 0.4);
+}
+
+:root[data-mode='dark'][data-accent='violet'] {
+  --accent-text: #a48fff;
+}
+:root[data-mode='dark'][data-accent='blue'] {
+  --accent-text: #8aaeff;
+}
+:root[data-mode='dark'][data-accent='green'] {
+  --accent-text: #58d39b;
+}
+:root[data-mode='dark'][data-accent='amber'] {
+  --accent-text: #ffa45c;
+  --accent: #e06a16;
+  --accent-2: #c1550b;
+}
+:root[data-mode='dark'][data-accent='rose'] {
+  --accent-text: #ff86b8;
+}
+:root[data-mode='dark'][data-accent='teal'] {
+  --accent-text: #5bd1dd;
+}

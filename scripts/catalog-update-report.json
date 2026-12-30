@@ -1,0 +1,32 @@
+{
+  "checkedAt": "2026-12-29T13:33:26.937Z",
+  "stores": [
+    {
+      "store": "magnit",
+      "name": "Магнит",
+      "url": "https://magnit.ru/",
+      "status": "unreachable",
+      "note": "Не удалось достучаться: TypeError fetch failed"
+    },
+    {
+      "store": "pyaterochka",
+      "name": "Пятёрочка",
+      "url": "https://5ka.ru/",
+      "status": "no-structured-prices",
+      "httpStatus": 200,
+      "bytes": 2175,
+      "foundPrices": 0,
+      "note": "Страница открылась, но цен в структурированных данных на главной нет — нужен поиск по товарам.",
+      "prices": []
+    },
+    {
+      "store": "lenta",
+      "name": "Лента",
+      "url": "https://lenta.com/",
+      "status": "blocked",
+      "httpStatus": 401,
+      "bytes": 265,
+      "note": "Магазин закрыл автоматический доступ (антибот). Снимок цен оставлен как есть."
+    }
+  ]
+}

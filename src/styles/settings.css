@@ -1,0 +1,183 @@
+/* ==========================================================================
+   Настройки: тема, палитра, установка
+   ========================================================================== */
+
+.sheet-body {
+  padding-bottom: 2px;
+}
+
+.settings-section {
+  padding: 11px 0 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.settings-section:first-child {
+  padding-top: 0;
+}
+
+.settings-section:last-of-type {
+  padding-bottom: 2px;
+  border-bottom: none;
+}
+
+.settings-heading {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 8px;
+  font-size: 12.5px;
+  font-weight: 680;
+  letter-spacing: 0.005em;
+  color: var(--ink-2);
+}
+
+.settings-heading svg {
+  color: var(--accent-text);
+}
+
+.settings-note {
+  margin: 10px 2px 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--ink-3);
+}
+
+/* ---------- Палитра ---------- */
+
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.theme-tile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  height: 46px;
+  padding: 0 11px 0 9px;
+  border-radius: 16px;
+  border: 1px solid var(--glass-border-soft);
+  background: var(--glass-thin);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  box-shadow: var(--soft-shadow);
+  color: var(--ink);
+  text-align: left;
+  transition: transform 0.2s var(--ease-spring), border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+.theme-tile:active {
+  transform: scale(0.95);
+}
+
+.theme-tile.is-active {
+  border-color: var(--accent);
+  background: var(--glass-strong);
+  box-shadow: 0 0 0 1px var(--accent), 0 8px 18px rgba(var(--accent-rgb), 0.14);
+}
+
+.theme-swatch {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36), 0 4px 10px rgba(0, 0, 0, 0.16);
+  transition: transform 0.25s var(--ease-spring);
+}
+
+.theme-tile.is-active .theme-swatch {
+  transform: scale(1.06);
+}
+
+.theme-swatch svg {
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.26));
+  animation: popIn 0.3s var(--ease-spring) both;
+}
+
+.theme-name {
+  overflow: hidden;
+  font-size: 12.5px;
+  font-weight: 640;
+  letter-spacing: -0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- Инструкция по установке ---------- */
+
+.install-card {
+  padding: 3px 14px;
+  border-radius: 20px;
+  background: var(--glass-strong);
+}
+
+.install-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 12.5px;
+  line-height: 1.42;
+  color: var(--ink-2);
+}
+
+.install-row:last-child {
+  border-bottom: none;
+}
+
+.install-row strong {
+  font-weight: 670;
+  color: var(--ink);
+}
+
+.install-num {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 21px;
+  height: 21px;
+  margin-top: 0;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 760;
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.inline-icon {
+  display: inline-block;
+  vertical-align: -2px;
+  color: var(--accent-text);
+}
+
+.settings-actions {
+  padding-top: 8px;
+}
+
+@media (max-width: 359px) {
+  .sheet {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .theme-tile {
+    gap: 8px;
+    padding: 0 8px 0 7px;
+  }
+
+  .theme-swatch {
+    width: 26px;
+    height: 26px;
+  }
+
+  .theme-name {
+    font-size: 12px;
+  }
+}
