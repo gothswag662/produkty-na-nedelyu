@@ -46,15 +46,16 @@ npm run update-catalog -- --apply # применить найденные цен
 
 Иконки пересобираются: `powershell -ExecutionPolicy Bypass -File scripts\make-icons.ps1`.
 
-## Деплой на Netlify
+## Деплой на GitHub Pages
 
-В репозитории уже есть `netlify.toml`. Варианты:
+Опубликовано: <https://gothswag662.github.io/produkty-na-nedelyu/>.
 
-1. Перетащить папку `dist/` после `npm run build` на <https://app.netlify.com/drop>.
-2. Через CLI: `npm i -g netlify-cli`, `netlify login`, `netlify deploy --prod`.
+Каждый пуш в `main` автоматически пересобирает сайт: workflow
+`.github/workflows/deploy-pages.yml` запускает `npm ci` → `npm run build` →
+публикацию в GitHub Pages. Сборка использует относительный `base: './'`, поэтому
+работает и в подпапке репозитория, и в корне домена.
 
-Приложение одностраничное, роутера нет — бесплатного тарифа Netlify достаточно,
-HTTPS-адрес вида `*.netlify.app` подходит для установки PWA.
+Ручная сборка локально: `npm run build`, результат — в `dist/`.
 
 ## Проверки
 
